@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="dashboard">
+    <p class="eyebrow">Protected Resource</p>
+    <h1>Account Security Dashboard</h1>
+    <p class="text-muted">
+        You can see this page because the request contains an authenticated cookie issued after successful
+        password and Google Authenticator verification.
+    </p>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-4">
+            <div class="metric">
+                <span>Authentication</span>
+                <strong>Password + OTP</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric">
+                <span>User</span>
+                <strong>@User.Identity?.Name</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="metric">
+                <span>Status</span>
+                <strong>Access Granted</strong>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,58 @@
+Title:
+Develop and Implement a Two-Factor Authentication (2FA) Microservice using Google Authenticator in ASP.NET Core MVC for Enhanced User Account Security
+
+Objective:
+The objective of this project is to protect user accounts by adding two-factor authentication. The user first logs in with a username and password. After password validation, the system requires a six digit time-based one-time password from Google Authenticator before giving access to the protected dashboard.
+
+Technology Used:
+ASP.NET Core MVC
+C#
+Cookie Authentication
+Session State
+Google Authenticator compatible TOTP
+Bootstrap UI
+
+Demo Credentials:
+Username: admin
+Password: Password@123
+
+Working Flow:
+1. User opens the application.
+2. User enters username and password.
+3. If credentials are valid and 2FA is not enabled, the system creates a secret key.
+4. User scans the QR code in Google Authenticator or enters the manual key.
+5. User enters the six digit authenticator code.
+6. The server validates the TOTP code.
+7. If valid, the system enables 2FA and signs in the user.
+8. The protected dashboard becomes accessible.
+9. On future logins, the user must enter password and authenticator code.
+
+Important Project Files:
+Program.cs
+Controllers/AuthController.cs
+Models/AppUser.cs
+Models/LoginViewModel.cs
+Models/SetupTwoFactorViewModel.cs
+Models/VerifyTwoFactorViewModel.cs
+Services/IUserStore.cs
+Services/InMemoryUserStore.cs
+Services/ITotpService.cs
+Services/TotpService.cs
+Views/Auth/Login.cshtml
+Views/Auth/Setup2Fa.cshtml
+Views/Auth/Verify2Fa.cshtml
+Views/Auth/Dashboard.cshtml
+
+How to Run:
+Open TwoFactorAuthMvc.csproj in Visual Studio and press Ctrl + F5.
+Or run:
+dotnet run --urls http://localhost:5088
+
+URL:
+http://localhost:5088
+
+Security Explanation:
+This project uses TOTP, which means Time-Based One-Time Password. Google Authenticator and the server share the same secret key. Every 30 seconds, both sides generate a new six digit code using HMAC-SHA1 and the current Unix time step. The server accepts the current code with a small time window to handle clock differences.
+
+Production Improvement:
+For a real production application, the in-memory user store should be replaced with ASP.NET Core Identity and a database. Passwords should be hashed, secrets should be encrypted, and account recovery codes should be added.
